@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.45 system-ui, sans-serif;
+  color: #172c3e;
+  background: #eff4f6;
+}
+body { margin: 0; }
+main { max-width: 1660px; margin: 0 auto; padding: 20px clamp(12px, 2vw, 32px) 24px; }
+h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.85rem); line-height: 1.2; }
+p { margin: 8px 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; margin: 15px 0 10px; }
+.toolbar label { display: grid; gap: 3px; font-size: .85rem; font-weight: 650; }
+.toolbar label:first-child { max-width: 100%; }
+select, button {
+  border: 1px solid #9bafb7;
+  background: #fff;
+  color: #172c3e;
+  border-radius: 5px;
+  padding: 6px 9px;
+  font: inherit;
+}
+select { max-width: 100%; font-size: .94rem; }
+a { color: #00606c; font-size: .88rem; padding-bottom: 7px; }
+a:focus-visible, button:focus-visible, select:focus-visible, canvas:focus-visible {
+  outline: 3px solid #007983;
+  outline-offset: 2px;
+}
+.map-area { border: 1px solid #aabdc4; background: #fff; position: relative; }
+canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  max-width: min(330px, calc(100% - 28px));
+  box-sizing: border-box;
+  padding: 8px 11px;
+  border: 1px solid #9fb1b8;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 2px 10px #172c3e24;
+  font-size: .84rem;
+}
+.tooltip strong { display: block; }
+.tooltip small { display: block; color: #4b5a65; margin-top: 2px; }
+.map-marker {
+  position: absolute;
+  pointer-events: none;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid #172c3e;
+  box-shadow: 0 0 0 2px white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.pinned {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border: 1px solid #afc5cc;
+  border-radius: 5px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: .88rem;
+}
+.pinned button { padding: 3px 8px; cursor: pointer; }
+.note { font-size: .87rem; color: #415968; }
+[hidden] { display: none !important; }
+@media (max-width: 650px) {
+  .toolbar { gap: 8px 12px; }
+  .toolbar label:first-child { flex: 1 0 100%; }
+  a { padding-bottom: 3px; }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>NGEE 2 Alaska · Interactive maps</title>
+  <link rel="stylesheet" href="hover-data/viewer.css">
+  <script src="hover-data/manifest.js" defer></script>
+  <script src="hover-data/viewer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>NGEE 2 Alaska · Interactive maps</h1>
+      <p id="instructions">Hover over a map to read the value and coordinates. Click or tap to pin a location across maps. Use the view selector to enlarge an inset.</p>
+    </header>
+    <noscript>Enable JavaScript to see map values.</noscript>
+    <div class="toolbar">
+      <label for="layer">Map <select id="layer"></select></label>
+      <label for="view">View <select id="view"></select></label>
+      <a id="original">Open full-resolution PNG</a>
+    </div>
+    <div class="map-area" id="map-area">
+      <canvas id="map" tabindex="0" aria-label="Georeferenced map. Use arrow keys to move the cursor, Enter to pin, and Escape to clear."></canvas>
+      <div class="map-marker" id="marker" hidden></div>
+      <div class="tooltip" id="tooltip" aria-hidden="true" hidden></div>
+    </div>
+    <div id="pinned" class="pinned" hidden>
+      <strong>Pinned location</strong>
+      <output id="pinned-value" aria-live="polite"></output>
+      <button id="clear-pin" type="button">Clear pin</button>
+    </div>
+    <p id="source" class="note"></p>
+    <p id="status" class="note" role="status"></p>
+  </main>
+</body>
+</html>
