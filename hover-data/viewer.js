@@ -209,6 +209,35 @@ function dateFromDayOfYear(value) {
   return date.toLocaleDateString("en-US", {timeZone: "UTC", month: "short", day: "numeric"});
 }
 
+function atFieldObservation(location, panel) {
+  const [x, y] = toPixel(panel, location.x, location.y);
+  const scale = canvas.clientWidth / canvas.width;
+  let closest;
+  let limit = 7;
+  for (const point of panel.observations || []) {
+    const [px, py] = toPixel(panel, ...point.xy);
+    const distance = scale * Math.hypot(px - x, py - y);
+    if (distance < limit) {
+      limit = distance;
+      closest = point;
+    }
+  }
+  return closest;
+}
+
+function renderSources(layer) {
+  const source = byId("source");
+  source.replaceChildren(document.createTextNode(layer.note));
+  for (const {label, url} of layer.citations || []) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    source.append(" · ", link);
+  }
+}
+
 function valueAt(location, panel) {
   if (!panel) return ["Outside this map view"];
   const {map, data} = current;
@@ -223,10 +252,22 @@ function valueAt(location, panel) {
   }
 
   const {extent: [xmin, xmax, ymin, ymax], shape: [rows, cols], part} = panel.grid;
-  const column = Math.floor((location.x - xmin) / (xmax - xmin) * cols);
-  const row = Math.floor((ymax - location.y) / (ymax - ymin) * rows);
+  const point = layer.fieldObservation ? atFieldObservation(location, panel) : undefined;
+  const [x, y] = point?.xy || [location.x, location.y];
+  const column = Math.floor((x - xmin) / (xmax - xmin) * cols);
+  const row = Math.floor((ymax - y) / (ymax - ymin) * rows);
   const index = row * cols + column;
   const raw = column >= 0 && column < cols && row >= 0 && row < rows ? data[part][index] : noData;
+  if (point) {
+    const field = layer.fieldObservation;
+    const dates = point.start === point.end ? point.start : point.start + " to " + point.end;
+    const samples = point.records.toLocaleString() + " records · " + point.days +
+      (point.days === 1 ? " sampling day" : " sampling days") + " · " + point.cell_km + " km bin";
+    const background = raw === noData ? "No grid value" :
+      metricValue(raw / 10 ** layer.decimals, layer.decimals, layer.unit);
+    return [metricValue(point.value, field.decimals, field.unit), field.hover, dates + " · " + samples,
+      field.baseline + " · " + background];
+  }
   if (raw === noData) return [layer.missing || "No mapped value at this location", layer.title];
   const metrics = extraMetrics(data, index, panel.metrics);
   if (layer.special?.[raw]) return [layer.special[raw], layer.title, ...metrics];
@@ -286,7 +327,7 @@ async function selectMap() {
   map.panels.forEach((panel, index) => viewSelect.add(new Option(panel.name, index)));
   viewSelect.value = String(priorView);
   byId("original").href = encodeURIComponent(map.file);
-  byId("source").textContent = manifest.layers[map.layer].note;
+  renderSources(manifest.layers[map.layer]);
   status.textContent = "Loading map…";
   try {
     const [image, data] = await Promise.all([imageFromFile(map.file), readBundle(map.bundle)]);
