@@ -15,6 +15,7 @@ window.NGEE_BUNDLES = Object.create(null);
 
 let current;
 let viewIndex = -1;
+let preferredView;
 let crop;
 let pin;
 let keyboardCursor;
@@ -322,10 +323,10 @@ async function selectMap() {
   marker.hidden = true;
   tooltip.hidden = true;
   if (pin) byId("pinned-value").textContent = "Loading value…";
-  const priorView = viewIndex;
+  viewIndex = map.panels.findIndex(panel => panel.id === preferredView);
   viewSelect.replaceChildren(new Option("Full map", "-1"));
   map.panels.forEach((panel, index) => viewSelect.add(new Option(panel.name, index)));
-  viewSelect.value = String(priorView);
+  viewSelect.value = String(viewIndex);
   byId("original").href = encodeURIComponent(map.file);
   renderSources(manifest.layers[map.layer]);
   status.textContent = "Loading map…";
@@ -408,6 +409,7 @@ if (!manifest) {
   mapSelect.addEventListener("change", selectMap);
   viewSelect.addEventListener("change", () => {
     viewIndex = Number(viewSelect.value);
+    preferredView = current?.map.panels[viewIndex]?.id;
     draw();
   });
   canvas.addEventListener("pointermove", (event) => {
