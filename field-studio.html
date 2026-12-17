@@ -214,9 +214,11 @@
 .candidateSite header #undo,.candidateSite header #importer{display:block!important}
 @media(max-width:600px){.candidateSite header #importer{display:none!important}}
 
-</style></head>
+</style>  <link rel="stylesheet" href="feedback.css">
+  <script src="feedback.js" defer></script>
+</head>
 <body>
-<header><a class="portalLink" aria-label="NGEE 2 portal" title="Return to the NGEE 2 portal" href="./#field-sites"><svg viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 18 15 6l9 8 6-6 12 10-20 10zM2 24l20 10 20-10M2 30l20 9 20-9"/><path d="m12 20 6-5 6 5 5-4 5 4"/></svg><b>NGEE 2</b></a><span>Field network studio</span><div style="flex:1"></div><button id="create" class="primary">+ Add sensor</button><button id="notes">Site notes</button><button id="undo" disabled>Undo</button><button id="importer">Import</button><button id="save">Export ↓</button><button id="candidateBack">← Hess Creek</button></header>
+<header><a class="portalLink" aria-label="NGEE 2 portal" title="Return to the NGEE 2 portal" href="./#field-sites"><svg viewBox="0 0 44 40" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 18 15 6l9 8 6-6 12 10-20 10zM2 24l20 10 20-10M2 30l20 9 20-9"/><path d="m12 20 6-5 6 5 5-4 5 4"/></svg><b>NGEE 2</b></a><span>Field network studio</span><div style="flex:1"></div><button data-feedback="studio">Comments</button><button id="create" class="primary">+ Add sensor</button><button id="notes">Site notes</button><button id="undo" disabled>Undo</button><button id="importer">Import</button><button id="save">Export ↓</button><button id="candidateBack">← Hess Creek</button></header>
 <main><div id="tranRail" hidden></div><section id="stage"><svg id="layers"></svg><div id="nodeTags"></div><svg id="leaders"></svg><div id="pins"></div><div id="float"></div><div id="viewbar" class="seg"><button id="site">3D site</button><button id="hessWide" title="Open the Hess Creek landscape">Landscape</button><button id="plan">Plan</button><button id="access">Access</button><button id="power">Power</button><button id="budget">Budget</button><button id="below">Subsurface</button><button id="above">Above surface</button><button id="remote">Remote sensing</button></div><div id="remoteList"></div>
 <div id="top"><div><div class="eyebrow" id="kicker">Interior Alaska &nbsp; / &nbsp; Candidate 03</div><h1 id="title">Hess Creek</h1><div id="coords" class="muted"></div></div><div class="seg"><button id="Intensive">Intensive</button><button id="Extensive">Extensive</button></div></div>
 <button id="plotMarker" hidden></button><div id="candidateTools"><button id="sceneRange"></button><button id="scenePlan"></button><span id="sceneRelief"></span></div><div id="compass">N<svg width="26" height="35" viewBox="-13 -16 26 35"><path fill="#18444a" d="M0 -15 9 13 0 7 -9 13Z"/><path fill="#88a79d" d="M0 -15 9 13 0 7Z"/></svg></div>
@@ -3072,7 +3074,7 @@ function csv(){
  }
  return '\uFEFF'+r.map(row=>row.map(t=>'"'+String(t).replaceAll('"','""')+'"').join(',')).join('\r\n')
 }
-const pristine='<!doctype html>\n'+document.documentElement.outerHTML.replace(/<canvas[^>]*><\/canvas>/,'');
+const pristine='<!doctype html>\n'+document.documentElement.outerHTML.replace(/<link rel="stylesheet" href="feedback.css">|<script src="feedback.js" defer(?:="")?><\/script>|<button data-feedback="studio">Comments<\/button>/g,'').replace(/<canvas[^>]*><\/canvas>/,'');
 function shareHTML(){return pristine.replace('<script id="snapshot" type="application/json">'+$('snapshot').textContent+'<'+ '/script>','<script id="snapshot" type="application/json">'+JSON.stringify(safeDesign(design))+'<'+ '/script>')}
 $('save').onclick=()=>{
  dialog('<div class="eyebrow">Both layouts</div><h2>Export design</h2><p>Save before closing the tab. External links are optional.</p><button class="item" id="htmlExport">Standalone HTML <small>Share an interactive copy with the team</small></button><button class="item" id="jsonExport">Editable JSON <small>Import this file to restore both layouts</small></button><button class="item" id="csvExport">Placement CSV <small>One row per placement with offsets, levels and sources</small></button>');

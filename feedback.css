@@ -1,0 +1,32 @@
+[data-feedback]{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 .94rem/1.3 system-ui,sans-serif;cursor:pointer;color:#005e59;background:white;border:1px solid #91b6b2;border-radius:6px;padding:7px 12px}
+[data-feedback]:before{content:"";width:1.05em;height:1.05em;background:currentColor;clip-path:polygon(0 0,100% 0,100% 77%,54% 77%,20% 100%,20% 77%,0 77%,0 0,10% 10%,10% 66%,31% 66%,31% 81%,50% 66%,90% 66%,90% 10%,10% 10%)}
+[data-feedback]:hover{background:#def6ed}
+header [data-feedback="studio"]{color:#9feacd;background:transparent;border-color:#76a298}
+header [data-feedback="studio"]:hover{color:white;background:#285057}
+#feedbackBox{box-sizing:border-box;width:min(550px,95vw);max-width:95vw;max-height:90dvh;overflow:auto;padding:22px;border:1px solid #aac2be;box-shadow:0 12px 48px #0a292c36;border-radius:12px;background:white;color:#183238;font:1rem/1.45 system-ui,sans-serif}
+#feedbackBox::backdrop{background:#0d2c36a6}
+#feedbackBox *{box-sizing:border-box}
+#feedbackBox [hidden]{display:none!important}
+#feedbackBox :is(button,select,textarea){font:inherit;font-size:.94rem;line-height:1.4;color:#173a40;background:white;border:1px solid #91b0b3;padding:7px 11px;border-radius:6px}
+#feedbackBox button{cursor:pointer;font-weight:600}
+#feedbackBox button:disabled{opacity:.5;cursor:default}
+#feedbackBox button:hover:enabled{background:#edf6f4}
+#feedbackBox :is(button,select,textarea):focus-visible{outline:3px solid #1d9182;outline-offset:2px}
+#feedbackBox .fbPrimary,#feedbackBox .fbPrimary:hover:enabled{background:#00685f;color:white;border-color:#00685f}
+#feedbackBox .fbHeading,#feedbackBox .fbRow,#feedbackBox .fbTabs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#feedbackBox h2{margin:0;font-size:1.4rem}
+#feedbackBox .fbTabs{justify-content:start;margin:12px 0 16px;border-bottom:1px solid #bed4d0}
+#feedbackBox .fbTabs button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:9px 5px}
+#feedbackBox button[aria-pressed=true]{border-color:#00685f;color:#00685f}
+#feedbackBox p{font-size:.95rem;margin:12px 0;overflow-wrap:anywhere}
+#feedbackBox label{display:block;font-size:1rem;font-weight:600}
+#feedbackBox textarea{display:block;font-size:1rem;margin:6px 0;width:100%;resize:vertical}
+#feedbackBox #fbContext{padding:10px 12px;background:#edf6f4;border-radius:6px;font-size:.94rem}
+#feedbackBox small,#feedbackBox #fbResult,#feedbackBox .fbInfo{display:block;font-size:.88rem;color:#405e64}
+#feedbackBox #fbClear{border:0;color:#00685f;font-size:.88rem;padding:5px}
+#feedbackBox #fbFeed{margin-top:16px;overflow-wrap:anywhere}
+#feedbackBox article{border-top:1px solid #cadae0;padding-top:13px}
+#feedbackBox article p{white-space:pre-wrap;font-size:1rem}
+@media(max-width:830px){header [data-feedback="studio"]{font-size:12px;padding:6px}}
+@media(max-width:625px){body>header:has([data-feedback="studio"]){flex-wrap:wrap;height:auto;min-height:54px;padding:7px;gap:5px}header [data-feedback="studio"]:before{display:none}}
+@media(max-width:460px){#feedbackBox{padding:13px}.mast nav:has([data-feedback]){gap:8px 12px;align-items:center}.mast [data-feedback]{font-size:.875rem;padding:6px}}

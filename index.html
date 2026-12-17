@@ -9,12 +9,14 @@
   <script src="hover-data/manifest.js" defer></script>
   <script src="hover-data/viewer.js" defer></script>
   <link rel="stylesheet" href="field-table.css">
+  <link rel="stylesheet" href="feedback.css">
+  <script src="feedback.js" defer></script>
 </head>
 <body>
   <main>
     <header class="mast">
       <h1>NGEE 2 Alaska</h1>
-      <nav aria-label="Portal sections"><a href="#field-sites">Virtual field sites</a><a href="#data-layers">Data layers</a></nav>
+      <nav aria-label="Portal sections"><a href="#field-sites">Virtual field sites</a><a href="#data-layers">Data layers</a><button data-feedback="portal">Comments</button></nav>
     </header>
     <section id="field-sites" aria-labelledby="sites-title">
       <h2 id="sites-title">Virtual field sites</h2>
@@ -59,6 +61,7 @@
     <div class="toolbar">
       <label for="layer">Map <select id="layer"></select></label>
       <label for="view">View <select id="view"></select></label>
+      <button data-feedback="map">Comment on map</button>
       <a id="original">Open full-resolution PNG</a>
     </div>
     <div class="map-area" id="map-area">
