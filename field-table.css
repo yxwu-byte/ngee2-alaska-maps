@@ -1,0 +1,53 @@
+.mast, .mast nav {display:flex; flex-wrap:wrap; align-items:center; gap:10px 24px}
+.mast {justify-content:space-between; padding-bottom:14px; border-bottom:1px solid #b8cbcf}
+.mast a {font-weight:600; font-size:1rem; padding:0; text-underline-offset:4px}
+section {padding-top:17px}
+h2 {font-size:1.32rem; margin:0; line-height:1.3}
+section p {margin:5px 0 11px}
+.sites {width:100%; border-collapse:separate; border-spacing:0; border-radius:8px; border:1px solid #b3c7cc; overflow:hidden; background:white; font-variant-numeric:tabular-nums}
+.sites :is(td,th) {padding:9px 16px; text-align:left}
+.sites thead th {font-size:.9rem; color:white; background:#143d44; font-weight:600}
+.sites tbody tr + tr > * {border-top:1px solid #dbe4e7}
+.sites tr:focus-within,.sites tbody tr:hover {background:#f2f9f8}
+.sites .explore {display:flex; gap:8px; flex-wrap:wrap}
+.sites a {display:inline-block; padding:6px 12px; border:1px solid #94b5b9; border-radius:5px; text-decoration:none; font-weight:600; font-size:.9375rem; text-align:center; color:#005963; background:white}
+.sites a:hover {background:#e4f4f3}
+.sites a.detail {background:#00685f; color:white; border-color:#00685f; min-width:8.2rem}
+.sites a.detail:hover {background:#004b46}
+.sites .explore a:focus-visible {outline-offset:2px}
+#data-layers {border-top:1px solid #b8cbcf; margin-top:16px}
+#data-layers .toolbar {margin-top:8px}
+@media(max-width:1100px){
+ .sites :is(td,th) {padding:8px}
+ .sites .explore {gap:5px}
+ .sites a {padding:6px 8px}
+}
+@media(max-width:930px){
+ .sites,.sites tbody {display:block}
+ .sites thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .sites tbody tr {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px; padding:12px 14px}
+ .sites tbody tr+tr {border-top:1px solid #b3c7cc}
+ .sites tbody tr+tr>* {border:0}
+ .sites :is(th,td) {padding:0}
+ .sites tbody th {font-size:1.1rem}
+ .sites .scope {grid-column:1; grid-row:2; font-size:.94rem}
+ .sites .grade,.sites .distance {grid-column:2;text-align:right; font-size:.9rem}
+ .sites .grade {grid-row:1}
+ .sites .grade:before {content:attr(data-label) " · "}
+ .sites .explore {grid-column:1/-1; margin-top:4px;gap:9px}
+}
+@media(max-width:530px){
+ main {padding-top:13px}
+ .mast a {font-size:.93rem}
+ .sites tbody tr {grid-template-columns:auto 1fr; gap:5px 12px; padding:11px}
+ .sites .scope {grid-row:1; grid-column:2;text-align:right;align-self:center}
+ .sites .grade,.sites .distance {font-size:.875rem; color:#415968;grid-row:2}
+ .sites .grade {grid-column:1;text-align:left}
+ .sites .grade:before {content:"Grade "}
+ .sites .explore a {flex:1; min-width:0; padding:9px 4px;font-size:.875rem}
+}
+
+#data-layers .toolbar label {min-width:0;grid-template-columns:minmax(0,1fr)}
+#data-layers select {min-width:0;box-sizing:border-box;text-overflow:ellipsis}
+#data-layers .note {overflow-wrap:anywhere}
+@media(max-width:650px){#layer{width:100%}}

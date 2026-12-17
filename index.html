@@ -4,17 +4,57 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>NGEE 2 Alaska · Interactive maps</title>
+  <title>NGEE 2 Alaska · Virtual field sites and data layers</title>
   <link rel="stylesheet" href="hover-data/viewer.css">
   <script src="hover-data/manifest.js" defer></script>
   <script src="hover-data/viewer.js" defer></script>
+  <link rel="stylesheet" href="field-table.css">
 </head>
 <body>
   <main>
-    <header>
-      <h1>NGEE 2 Alaska · Interactive maps</h1>
-      <p id="instructions">Hover over a map to read the value and coordinates. Click or tap to pin a location across maps. Use the view selector to enlarge an inset.</p>
+    <header class="mast">
+      <h1>NGEE 2 Alaska</h1>
+      <nav aria-label="Portal sections"><a href="#field-sites">Virtual field sites</a><a href="#data-layers">Data layers</a></nav>
     </header>
+    <section id="field-sites" aria-labelledby="sites-title">
+      <h2 id="sites-title">Virtual field sites</h2>
+      <p>Move a footprint in the landscape or open a 3D example. Grade and distance to the highway centerline describe the example locations.</p>
+      <table class="sites" aria-labelledby="sites-title">
+        <thead><tr><th scope="col">Site</th><th scope="col">Planning model</th><th scope="col">Mean grade</th><th scope="col">Highway distance</th><th scope="col">3D views</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Hess Creek</th>
+            <td class="scope">Sensors, power and boardwalk</td>
+            <td class="grade" data-label="Mean grade">17.0%</td>
+            <td class="distance" data-label="Highway">257 m · Dalton Highway</td>
+            <td class="explore"><a href="field-studio.html?site=hess" aria-label="Hess Creek landscape">Landscape</a>
+              <a class="detail" href="field-studio.html?site=hess&amp;view=example" aria-label="Hess Creek example · Sensor network">Sensor network</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Coldfoot</th>
+            <td class="scope">Candidate footprint</td>
+            <td class="grade" data-label="Mean grade">14.9%</td>
+            <td class="distance" data-label="Highway">235 m · Dalton Highway</td>
+            <td class="explore"><a href="field-studio.html?site=coldfoot" aria-label="Coldfoot landscape">Landscape</a>
+              <a class="detail" href="field-studio.html?site=coldfoot&amp;view=example" aria-label="Coldfoot example · 3D footprint">3D footprint</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Tok</th>
+            <td class="scope">Candidate footprint</td>
+            <td class="grade" data-label="Mean grade">2.7%</td>
+            <td class="distance" data-label="Highway">192 m · Alaska Highway</td>
+            <td class="explore"><a href="field-studio.html?site=tok" aria-label="Tok landscape">Landscape</a>
+              <a class="detail" href="field-studio.html?site=tok&amp;view=example" aria-label="Tok example · 3D footprint">3D footprint</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note">Planning examples use 20 m USGS terrain and 10 m ESA WorldCover (2021). Individual trees and ground ice are illustrative. Verify site conditions and access in the field.</p>
+    </section>
+    <section id="data-layers" aria-labelledby="layers-title">
+    <div>
+      <h2 id="layers-title">Data layers</h2>
+      <p id="instructions">Hover over a map to read the value and coordinates. Click or tap to pin a location across maps. Use the view selector to enlarge an inset.</p>
+    </div>
     <noscript>Enable JavaScript to see map values.</noscript>
     <div class="toolbar">
       <label for="layer">Map <select id="layer"></select></label>
@@ -33,6 +73,7 @@
     </div>
     <p id="source" class="note"></p>
     <p id="status" class="note" role="status"></p>
+    </section>
   </main>
 </body>
 </html>
